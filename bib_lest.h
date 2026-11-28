@@ -28,8 +28,7 @@ void CadastroIC(int nud, int cud, int gra, ABB *R, EQ *TH[])
     // ordem corrigida: raiz primeiro, depois o nó novo
     R->raiz = InsereFolha(R->raiz, novo);
 
-    int pos = MetodoDivisao(cud);
-    EQ *aux = BuscaEQ(TH, pos, cud);
+    EQ *aux = BuscaEQ(TH, cud);
     if (aux == NULL) {
         printf("\nEquipamento %d não cadastrado.\n", cud);
         free(novo);
@@ -44,8 +43,7 @@ void CadastroIC(int nud, int cud, int gra, ABB *R, EQ *TH[])
 
 void ConsultaEQ(EQ *TH[], int cod)
 {
-    int pos = MetodoDivisao(cod);
-    EQ *aux = BuscaEQ(TH, pos, cod);
+    EQ *aux = BuscaEQ(TH, cod);
     if (aux == NULL) {
         printf("\nEquipamento não encontrado.\n");
         return;
