@@ -193,6 +193,31 @@ int main()
         2. Exclua da árvore todos os incidentes com o código vinculado
         3. Exclua o Equipamento
       */
+     int codx;
+     char conf;
+     printf("Digite o código do equipamento:");
+     scanf("%d",&codx);
+     EQ *apagado = BuscaEQ(TH,codx);
+     if(apagado != NULL)
+     {
+      printf("\nCódigo do equipamento: %d",apagado->cui);
+      puts(apagado->neq);
+      printf("Você tem certeza que deseja apagar o equipamento?[s/n]");
+      scanf(" %c",&conf);
+      if(tolower(conf) == 's')
+      {
+        ApagaEQ(R,TH,codx);
+        printf("Equipamento deletado com sucesso!");
+      }
+      else
+      {
+        printf("\nOperação cancelada");
+      }
+     }
+     else
+     {
+      printf("\nEquipamento não encontrado.");
+     }
     break;
     case 7:
       printf("----------------------------- Encerrar Programa -----------------------------");
