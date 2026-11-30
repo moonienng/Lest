@@ -110,6 +110,23 @@ IC* ApagaNo(IC *aux, int cod)
         return aux; 
 }
 
+void ImprimeArvore(IC *pai)
+{
+    if(pai != NULL)
+    {
+        if(pai->dir !=NULL)
+        {
+            ImprimeArvore(pai->dir);
+        }
+        printf("\nNúmero único de identificação: %d",pai->nui);
+        printf("\nEquipamento: %d",pai->cui);
+        printf("\nGravidade do incidente: %d",pai->grv);
+        if(pai->esq != NULL)
+        {
+            ImprimeArvore(pai->esq);
+        }
+    } 
+}
 // FUNÇÕES TH
 int MetodoDivisao(int cod)
 {

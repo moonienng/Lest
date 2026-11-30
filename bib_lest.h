@@ -105,4 +105,38 @@ void ApagICEQ(EQ *TH[], int nui, ABB *R)
             }
         }
 }
+
+void ApagaEQ(ABB *R, EQ *TH[], int cod)
+{
+    int pos = MetodoDivisao(cod);
+    EQ *apagar = TH[pos]; //primeiro equipamento
+    EQ *ant = NULL;
+    //se livra dos incidentes
+
+    EQ *eq = BuscaEQ(TH,cod);
+    
+
+    //se livra do equipamento
+    while(apagar != NULL)
+    {
+        if(apagar->cui == cod) //achei
+        {
+            if(ant == NULL)
+            {
+                TH[pos] = apagar->prx;
+            }
+            else 
+            {
+                ant->prx = apagar->prx;
+            }
+            free(apagar);
+        }
+        else
+        {
+            ant = apagar;
+            apagar = apagar->prx;
+        }
+    }
+
+}
 #endif

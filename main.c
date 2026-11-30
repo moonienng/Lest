@@ -9,7 +9,6 @@
 #include "bib_lest.h"
 
 /*
-  TODO: Excluir incidente
   TODO: Excluir equipamento
   TODO: Exibir árvore
   TODO: Esvaziar tudo
@@ -125,9 +124,15 @@ int main()
     break;
     case 4:
       printf("----------------------------- Listar todos os Incidentes -----------------------------");
-      //
+      if(!ArvoreVazia(R))
+      {
+        ImprimeArvore(R->raiz);
+      }
+      else
+      {
+        printf("Não há incidentes para ser registrados");
+      }
     break;
-    
     case 5:
       printf("----------------------------- Excluir um Incidente -----------------------------");
       /*
