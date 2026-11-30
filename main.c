@@ -229,6 +229,23 @@ int main()
         3. Libera listas
         4. Libera ABB
       */
+     printf("Tem certeza que gostaria de sair?[s/n]:");
+            scanf(" %c", &conf);
+            if (tolower(conf) == 's')
+            {
+              if(!ArvoreVazia(R))
+              {
+                XapiscaArvore(R->raiz);
+                R->raiz = NULL;
+                free(R);
+              }
+                XapiscaTabela(TH);
+                printf("Até mais!");
+            }
+            else
+            {
+                op = 13;
+            }
     break;
     default:
       printf("Opção inválida. Tente novamente!");

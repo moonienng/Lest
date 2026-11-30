@@ -127,6 +127,19 @@ void ImprimeArvore(IC *pai)
         }
     } 
 }
+
+void XapiscaArvore (IC *R)
+{
+    if (R != NULL) 
+    { 
+        // 1\. Visita e desaloque a subárvore esquerda 
+        XapiscaArvore(R->esq); 
+        // 2\. Visita e desaloque a subárvore direita 
+        XapiscaArvore(R->dir); 
+        // 3\. Libera o nó atual por último 
+        free(R); 
+    }
+}
 // FUNÇÕES TH
 int MetodoDivisao(int cod)
 {
@@ -158,4 +171,25 @@ EQ* BuscaEQ(EQ *TH[], int cod)
     return NULL;
 }
 
+void XapiscaTabela(EQ *TH[])
+{
+    for(int i = 0; i < M; i++)
+    {
+        EQ *eq = TH[i]; 
+        while (eq != NULL) 
+        { 
+            EQ *temp_eq = eq; // Libera a lista encadeada de incidentes do equipamento 
+            ICEQ *inc = eq->INC; 
+            while (inc != NULL) 
+            { 
+                ICEQ *temp_inc = inc; 
+                inc = inc->prox; // (verifique no seu código se é 'prox' ou 'prx') 
+                free(temp_inc); 
+            } 
+            eq = eq->prx; // Avança para o próximo equipamento no balde 
+            free(temp_eq); // Libera o equipamento atual 
+            } 
+            TH[i] = NULL; // Deixa o ponteiro da Hash limpo
+    }
+}
 #endif
