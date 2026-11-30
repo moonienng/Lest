@@ -14,7 +14,14 @@ ABB* IniciaArvore()
 
 int ArvoreVazia(ABB *R)
 {
-    return R->raiz == NULL;
+    if(R->raiz == NULL)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 IC* InsereFolha(IC *R, IC *novo)
@@ -28,6 +35,79 @@ IC* InsereFolha(IC *R, IC *novo)
         R->dir = InsereFolha(R->dir, novo);
 
     return R;
+}
+
+IC* BuscaNo(IC *aux, int nui) 
+{ 
+    if (aux == NULL) 
+    { 
+        return NULL; //não tem nó
+    }
+    else 
+    {
+        if(aux->nui > nui)
+        {
+            return BuscaNo(aux->esq, nui);
+        }
+        else if(aux->nui < nui)
+        {
+            return BuscaNo(aux->dir, nui);
+        }
+        else
+        {
+            return aux;
+        }
+    }
+}
+
+IC* ApagaNo(IC *aux, int cod) 
+{ 
+    if (aux == NULL) 
+    { 
+        printf("\\nNão foi possível localizar o incidente."); 
+        return NULL;
+    }  
+    if (cod > aux->nui) 
+    { 
+        aux->esq = ApagaNo(aux->esq, cod); 
+    } 
+    else if (cod < aux->nui) 
+    { 
+        aux->dir = ApagaNo(aux->dir, cod); 
+    } 
+    else 
+    {  
+        if ((aux->esq == NULL) && (aux->dir == NULL)) 
+        { 
+            free(aux); 
+            return NULL;  
+        } 
+        else if (aux->esq == NULL) 
+        { 
+            IC *aux2 = aux->dir; 
+            free(aux); 
+            return aux2;  
+        }
+            else if (aux->dir == NULL) 
+            { 
+                IC *aux2 = aux->esq; 
+                free(aux); 
+                return aux2; 
+            } 
+            else 
+            {
+                IC *aux2 = aux->dir; 
+                while (aux2->esq != NULL)  
+                { 
+                    aux2 = aux2->esq; 
+                } 
+                aux->nui = aux2->nui; 
+                aux->cui = aux2->cui; 
+                aux->grv = aux2->grv;
+                aux->dir = ApagaNo(aux->dir, aux2->nui); 
+            } 
+        } 
+        return aux; 
 }
 
 // FUNÇÕES TH

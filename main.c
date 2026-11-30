@@ -8,8 +8,15 @@
 #include "bib_hasharvre.h"
 #include "bib_lest.h"
 
+/*
+  TODO: Excluir incidente
+  TODO: Excluir equipamento
+  TODO: Exibir árvore
+  TODO: Esvaziar tudo
+*/
 int main()
 {
+  setlocale(LC_ALL,"");
   EQ *TH[M];
   IniciaTH(TH);
   ABB *R = IniciaArvore();
@@ -18,6 +25,7 @@ int main()
   {
     printf("\nDigite a opção desejada:");
     scanf("%d",&op);
+    //TODO: verificar se o tipo do valor digitado está correto
   switch (op)
   {
     case 1:
@@ -39,12 +47,20 @@ int main()
      char neq[11];
      printf("\nDigite o Código Único de Cadastro:");
      scanf("%d",&cod); //le codigo
-     printf("\nDigite o nome do equipamento:");
-     fgets(neq, sizeof(neq), stdin);
-     while (getchar() != '\n');
-     CadastroEQ(cod,neq,TH);
-     printf("\nCadastro Realizado!");
-     getchar();
+     //TODO: verificar se o tipo do valor digitado está correto
+     if(BuscaEQ(TH, cod)==NULL)
+     {
+        printf("\nDigite o nome do equipamento:");
+        fgets(neq, sizeof(neq), stdin);
+        while (getchar() != '\n');
+        CadastroEQ(cod,neq,TH);
+        printf("\nCadastro Realizado!");
+        getchar();
+     }
+     else
+     {
+      printf("Esse código já existe. Tente um código diferente!");
+     }
     break;
     case 2:
       printf("----------------------------- Registrar Incidente -----------------------------");
@@ -68,22 +84,44 @@ int main()
      int nui, cdu, grv;
      printf("\nDigite o Numero Unico de Identificação:");
      scanf("%d",&nui);
-     printf("\nDigite o Código do Equipamento:");
-     scanf("%d",&cdu);
-     printf("\nDigite a gravidade do incidente:");
-     scanf("%d",&grv);
+     if(BuscaNo(R->raiz, nui) == NULL)
+     {
+        printf("\nDigite o Código do Equipamento:");
+        scanf("%d",&cdu);
+        if(BuscaEQ(TH,cdu)!=NULL)
+        {
+          printf("\nDigite a gravidade do incidente:");
+          scanf("%d",&grv);
 
-     CadastroIC(nui,cdu,grv,R,TH);
-     printf("\n Cadastro Realizado!");
-     getchar();
+          CadastroIC(nui,cdu,grv,R,TH);
+          printf("\n Cadastro Realizado!");
+          getchar();
+        }
+        else
+        {
+          printf("Equipamento não encontrado. Tente novamente!");
+        }
+     }
+     else
+     {
+        printf("O número informado já existe. Tente novamente");
+     }
+     
     break;
     case 3:
       printf("----------------------------- Consultar Equipamento e Incidente -----------------------------");
       int ceq;
       printf("\nInsira o Código do equipamento a ser consultado:");
       scanf("%d", &ceq);
-      ConsultaEQ(TH,ceq);
       getchar();
+      if(BuscaEQ(TH,ceq)!=NULL)
+      {
+        ConsultaEQ(TH,ceq);
+      }
+      else
+      {
+        printf("Não foi possível encontrar o equipamento informado. Tente novamente!");
+      }
     break;
     case 4:
       printf("----------------------------- Listar todos os Incidentes -----------------------------");
@@ -103,6 +141,40 @@ int main()
           -> se sim, continue
         4. Exclui o incidente
       */
+      if(!ArvoreVazia(R))
+      {
+        IC *aux = R->raiz;
+        int codd;
+        char conf;
+        peintf("\nDigite o número de identificação do incidente:");
+        scanf("%d",&codd);
+        aux = BuscaNo(aux,codd);
+        if(aux!=NULL)
+        {
+            printf("\nNúmero único de identificação: %d",aux->nui);
+            printf("\nEquipamento: %d",aux->cui);
+            printf("\nGravidade do incidente: %d",aux->grv);
+            printf("\nVocê tem certeza de que deseja deletar este item?[s/n]");
+            scanf(" %c",&conf);
+            if(tolower(conf) == 's')
+            {
+              R -> raiz = ApagaIC(R,codd,TH); //apaga da árvore
+            }
+            else
+            {
+              printf("\nOperação cancelada.");
+            }
+        }
+        else
+        {
+          printf("Não foi possível encontrar o incidente. Tente novamente!");
+        }
+      }
+      else 
+      {
+        printf("\nNão há incidentes para serem apagados.");
+      }
+     
     break;
     case 6:
       printf("----------------------------- Excluir um Equipamento -----------------------------");

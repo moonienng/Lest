@@ -44,17 +44,65 @@ void CadastroIC(int nud, int cud, int gra, ABB *R, EQ *TH[])
 void ConsultaEQ(EQ *TH[], int cod)
 {
     EQ *aux = BuscaEQ(TH, cod);
-    if (aux == NULL) {
-        printf("\nEquipamento não encontrado.\n");
-        return;
+    if (aux != NULL) 
+    {
+        printf("\n%d", aux->cui);
+        puts(aux->neq);
+        int q = 0;
+        ICEQ *aux2 = aux->INC; 
+        while(aux2 != NULL)
+        {
+            aux2 = aux2->prox;
+            q++;
+        }
+        printf("\nForam encontrados %d incidentes relacionados.", q);
     }
-    printf("\n%d", aux->cui);
-    puts(aux->neq);
-
-    int q = 0;
-    for (ICEQ *aux2 = aux->INC; aux2 != NULL; aux2 = aux2->prox)
-        q++;
-    printf("\nForam encontrados %d incidentes relacionados.", q);
+    else
+    {
+         printf("\nEquipamento não encontrado.\n");
+         return;
+    }    
 }
-
+IC* ApagaIC(ABB *R, int nud, EQ *TH[])
+{
+    if(!ArvoreVazia(R))
+    {
+        //apaga da lista
+        ApagICEQ(TH,nud,R);
+        
+        //Apaga da árvore
+        R->raiz = ApagaNo(R->raiz, nud);
+    }
+    else
+    {
+        return NULL;
+    }
+}
+void ApagICEQ(EQ *TH[], int nui, ABB *R)
+{
+    IC *aux1 = BuscaNo(R->raiz,nui); // acha o incidente tratado
+    EQ *aux2 = BuscaEQ(TH,aux1->cui); //acha o equipamento
+    ICEQ *L = aux2 ->INC; //inicio da lista de incidente
+    ICEQ *ant = NULL;
+        while(L != NULL)
+        {
+            if(L -> ni ==  nui)
+            {
+                if(ant == NULL)
+                {
+                    aux2->INC = L->prox;
+                }
+                else
+                {
+                    ant ->  prox = L->prox;
+                    free(L);
+                }
+            }
+            else
+            {   
+                ant = L;
+                L = L->prox;
+            }
+        }
+}
 #endif
