@@ -25,7 +25,6 @@ void CadastroIC(int nud, int cud, int gra, ABB *R, EQ *TH[])
     novo->esq = NULL;
     novo->dir = NULL;
 
-    // ordem corrigida: raiz primeiro, depois o nó novo
     R->raiz = InsereFolha(R->raiz, novo);
 
     EQ *aux = BuscaEQ(TH, cud);
@@ -58,15 +57,15 @@ void ConsultaEQ(EQ *TH[], int cod, ABB *R)
         printf("\nIncidentes relacionados:%d", q);
         if (aux->INC != NULL) 
         { 
-            ICEQ *aux_inc = aux->INC; // 2\. Percorre a lista encadeada de IDs do equipamento 
+            ICEQ *aux_inc = aux->INC; 
             while (aux_inc != NULL) 
-            {   // 3\. Busca o nó completo do incidente na Árvore Binária (ABB) 
-                IC *incidente = BuscaNo(R->raiz, aux_inc->ni); // (ou aux\_inc->nui) 
+            {  
+                IC *incidente = BuscaNo(R->raiz, aux_inc->ni); 
                 if (incidente != NULL) 
                 { 
-                    printf("\\n NUI: %02d | Gravidade: %d", incidente->nui, incidente->grv); 
+                    printf("\n NUI: %02d | Gravidade: %d", incidente->nui, incidente->grv); 
                 } 
-                aux_inc = aux_inc->prox; // (ou aux\_inc->prx) 
+                aux_inc = aux_inc->prox; 
                 } 
         }
     }
@@ -78,9 +77,9 @@ void ConsultaEQ(EQ *TH[], int cod, ABB *R)
 }
 void ApagICEQ(EQ *TH[], int nui, ABB *R)
 {
-    IC *aux1 = BuscaNo(R->raiz,nui); // acha o incidente tratado
-    EQ *aux2 = BuscaEQ(TH,aux1->cui); //acha o equipamento
-    ICEQ *L = aux2 ->INC; //inicio da lista de incidente
+    IC *aux1 = BuscaNo(R->raiz,nui); 
+    EQ *aux2 = BuscaEQ(TH,aux1->cui);
+    ICEQ *L = aux2 ->INC; 
     ICEQ *ant = NULL;
         while(L != NULL)
         {
@@ -109,10 +108,8 @@ IC* ApagaIC(ABB *R, int nud, EQ *TH[])
 {
     if(!ArvoreVazia(R))
     {
-        //apaga da lista
         ApagICEQ(TH,nud,R);
         
-        //Apaga da árvore
         R->raiz = ApagaNo(R->raiz, nud);
         return R->raiz;
     }
@@ -125,13 +122,12 @@ IC* ApagaIC(ABB *R, int nud, EQ *TH[])
 void ApagaEQ(ABB *R, EQ *TH[], int cod)
 {
     int pos = MetodoDivisao(cod);
-    EQ *apagar = TH[pos]; //primeiro equipamento
+    EQ *apagar = TH[pos];
     EQ *ant = NULL;
 
-    //se livra dos incidentes
 
     EQ *eq = BuscaEQ(TH,cod);
-    if(eq != NULL) //tem coisa
+    if(eq != NULL)
     {
         ICEQ *LEQ = eq->INC;
         while(LEQ != NULL)
@@ -147,10 +143,9 @@ void ApagaEQ(ABB *R, EQ *TH[], int cod)
     }
 
 
-    //se livra do equipamento
     while(apagar != NULL)
     {
-        if(apagar->cui == cod) //achei
+        if(apagar->cui == cod) 
         {
             if(ant == NULL)
             {
@@ -163,7 +158,7 @@ void ApagaEQ(ABB *R, EQ *TH[], int cod)
             free(apagar);
             apagar = NULL;
         }
-        else // não achou anda
+        else
         {
             ant = apagar;
             apagar = apagar->prx;
@@ -189,8 +184,8 @@ void limpalimpa(){
 void pausar() 
 {
     printf("\nPressione Enter para continuar...");
-    fflush(stdout);   /* garante que a mensagem apareça antes da leitura */
-    limpalimpa();  /* espera o Enter */
+    fflush(stdout);  
+    limpalimpa();
 }
 
 

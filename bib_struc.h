@@ -1,7 +1,7 @@
 #ifndef BIB_TIPOS_H
 #define BIB_TIPOS_H
 
-#define M 43 // tamanho da tabela hash
+#define M 43
 
 typedef struct incequi {
     int ni;

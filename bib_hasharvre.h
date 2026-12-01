@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include "bib_struc.h"
 
-// FUNÇÕES DE ÁRVORE
 ABB* IniciaArvore()
 {
     ABB *R = (ABB*) malloc(sizeof(ABB));
@@ -41,7 +40,7 @@ IC* BuscaNo(IC *aux, int nui)
 { 
     if (aux == NULL) 
     { 
-        return NULL; //não tem nó
+        return NULL;
     }
     else 
     {
@@ -131,16 +130,12 @@ void ImprimeArvore(IC *pai)
 void XapiscaArvore (IC *R)
 {
     if (R != NULL) 
-    { 
-        // 1\. Visita e desaloque a subárvore esquerda 
+    {  
         XapiscaArvore(R->esq); 
-        // 2\. Visita e desaloque a subárvore direita 
         XapiscaArvore(R->dir); 
-        // 3\. Libera o nó atual por último 
         free(R); 
     }
 }
-// FUNÇÕES TH
 int MetodoDivisao(int cod)
 {
     return cod % M;
@@ -178,18 +173,18 @@ void XapiscaTabela(EQ *TH[])
         EQ *eq = TH[i]; 
         while (eq != NULL) 
         { 
-            EQ *temp_eq = eq; // Libera a lista encadeada de incidentes do equipamento 
+            EQ *temp_eq = eq;
             ICEQ *inc = eq->INC; 
             while (inc != NULL) 
             { 
                 ICEQ *temp_inc = inc; 
-                inc = inc->prox; // (verifique no seu código se é 'prox' ou 'prx') 
+                inc = inc->prox; 
                 free(temp_inc); 
             } 
-            eq = eq->prx; // Avança para o próximo equipamento no balde 
-            free(temp_eq); // Libera o equipamento atual 
+            eq = eq->prx; 
+            free(temp_eq);
             } 
-            TH[i] = NULL; // Deixa o ponteiro da Hash limpo
+            TH[i] = NULL;
     }
 }
 #endif
