@@ -47,11 +47,11 @@ IC* BuscaNo(IC *aux, int nui)
     {
         if(aux->nui > nui)
         {
-            return BuscaNo(aux->esq, nui);
+            return BuscaNo(aux->dir, nui);
         }
         else if(aux->nui < nui)
         {
-            return BuscaNo(aux->dir, nui);
+            return BuscaNo(aux->esq, nui);
         }
         else
         {

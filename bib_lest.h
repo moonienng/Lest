@@ -181,6 +181,11 @@ int VerificaTipo(int tipo)
     return 1;
 }
 
+void limpalimpa(){
+    int c;
+    while( (c = fgetc(stdin)) != EOF && c != '\n' ){}
+}
+
 void pausar() 
 {
     printf("\nPressione Enter para continuar...");
@@ -188,8 +193,5 @@ void pausar()
     limpalimpa();  /* espera o Enter */
 }
 
-void limpalimpa(){
-    int c;
-    while( (c = fgetc(stdin)) != EOF && c != '\n' ){}
-}
+
 #endif

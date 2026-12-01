@@ -36,7 +36,7 @@ int main()
 
     res = scanf("%d",&op);
     limpalimpa();
-    while (res != 0)
+    while (res != 1)
     {
       printf("Entrada inválida. Tente novamente!");
       limpalimpa();
@@ -65,7 +65,7 @@ int main()
      printf("\nDigite o Código Único de Cadastro:");
      res = scanf("%d",&cod); //le codigo
      limpalimpa();
-     while (res != 0)
+     while (res != 1)
     {
       printf("Entrada inválida. Tente novamente!");
       limpalimpa();
@@ -76,10 +76,9 @@ int main()
      {
         printf("\nDigite o nome do equipamento:");
         fgets(neq, sizeof(neq), stdin);
-        while (getchar() != '\n');
+        fflush(stdin);
         CadastroEQ(cod,neq,TH);
         printf("\nCadastro Realizado!");
-        getchar();
      }
      else
      {
@@ -110,7 +109,7 @@ int main()
      printf("\nDigite o Numero Unico de Identificação:");
      res = scanf("%d",&nui);
      limpalimpa();
-     while (res != 0)
+     while (res != 1)
     {
       printf("Entrada inválida. Tente novamente!");
       limpalimpa();
@@ -121,7 +120,7 @@ int main()
         printf("\nDigite o Código do Equipamento:");
         res = scanf("%d",&cdu);
         limpalimpa();
-        while (res != 0)
+        while (res != 1)
         {
           printf("Entrada inválida. Tente novamente!");
           limpalimpa();
@@ -132,7 +131,7 @@ int main()
           printf("\nDigite a gravidade do incidente:");
           res = scanf("%d",&grv);
           limpalimpa();
-          while (res != 0)
+          while (res != 1)
           {
             printf("Entrada inválida. Tente novamente!");
             limpalimpa();
@@ -140,7 +139,6 @@ int main()
           }
             CadastroIC(nui,cdu,grv,R,TH);
           printf("\n Cadastro Realizado!");
-          getchar();
         }
         else
         {
@@ -159,13 +157,12 @@ int main()
       printf("\nInsira o Código do equipamento a ser consultado:");
       res = scanf("%d", &ceq);
       limpalimpa();
-      while (res != 0)
+      while (res != 1)
       {
         printf("Entrada inválida. Tente novamente!");
         limpalimpa();
         res = VerificaTipo(scanf("%d", &ceq));
       }
-      getchar();
       if(BuscaEQ(TH,ceq)!=NULL)
       {
         ConsultaEQ(TH,ceq,R);
@@ -209,7 +206,7 @@ int main()
         printf("\nDigite o número de identificação do incidente:");
         res = scanf("%d",&codd);
         limpalimpa();
-        while (res != 0)
+        while (res != 1)
         {
           printf("Entrada inválida. Tente novamente!");
           limpalimpa();
@@ -224,7 +221,7 @@ int main()
             printf("\nVocê tem certeza de que deseja deletar este item?[s/n]");
             res = scanf(" %c",&conf);
             limpalimpa();
-            while (res != 0)
+            while (res != 1)
             {
               printf("Entrada inválida. Tente novamente!");
               limpalimpa();
@@ -267,7 +264,7 @@ int main()
      printf("Digite o código do equipamento:");
      res = scanf("%d",&codx);
      limpalimpa();
-     while (res != 0)
+     while (res != 1)
     {
       printf("Entrada inválida. Tente novamente!");
       limpalimpa();
@@ -281,7 +278,7 @@ int main()
       printf("Você tem certeza que deseja apagar o equipamento?[s/n]");
       res = scanf(" %c",&conf);
       limpalimpa();
-      while (res != 0)
+      while (res != 1)
     {
       printf("Entrada inválida. Tente novamente!");
       limpalimpa();
@@ -316,7 +313,7 @@ int main()
      printf("Tem certeza que gostaria de sair?[s/n]:");
             res = scanf(" %c", &conf);
             limpalimpa();
-            while (res != 0)
+            while (res != 1)
             {
               printf("Entrada inválida. Tente novamente!");
               limpalimpa();
