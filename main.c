@@ -20,7 +20,7 @@ int main()
   IniciaTH(TH);
   ABB *R = IniciaArvore();
   int op;
-  int res;
+  int res = 0;
   do
   {
     printf("\n--------------------- MENU PRINCIPAL ---------------------\n");
@@ -228,7 +228,7 @@ int main()
             {
               printf("Entrada inválida. Tente novamente!");
               limpalimpa();
-              res = VerificaTipo(scanf("%d", &conf));
+              res = VerificaTipo(scanf(" %c", &conf));
             }
             if(tolower(conf) == 's')
             {
