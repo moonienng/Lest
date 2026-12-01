@@ -55,7 +55,7 @@ int main()
       */
      int cod = 0;
      char neq[11];
-     while((cod < 1000) || (cod > 9999))
+     while((cod <= 1000) || (cod >= 9999))
      {
      printf("\nDigite o Código Único de Cadastro:");
      res = scanf("%d",&cod); //le codigo
@@ -104,7 +104,7 @@ int main()
         4. Cria um novo incidente
         5. Insere o incidente na ABB
       */
-     int nui = 100, cdu, grv;
+     int nui = 100, cdu, grv = 4;
      while(nui >99)
      {
       printf("\nDigite o Numero Unico de Identificação:");
@@ -135,6 +135,8 @@ int main()
         }
         if(BuscaEQ(TH,cdu)!=NULL)
         {
+          while((grv >3) || (grv < 1))
+          {
           printf("\nDigite a gravidade do incidente:");
           res = scanf("%d",&grv);
           limpalimpa();
@@ -144,6 +146,11 @@ int main()
             limpalimpa();
             res = VerificaTipo(scanf("%d", &grv));
           }
+          if((grv >3) || (grv < 1))
+          {
+            printf("\nA gravidade deve estar entre 1 e 3");
+          }
+        }
             CadastroIC(nui,cdu,grv,R,TH);
           printf("\n Cadastro Realizado!");
         }
@@ -332,8 +339,8 @@ int main()
               {
                 XapiscaArvore(R->raiz);
                 R->raiz = NULL;
-                free(R);
               }
+                free(R);
                 XapiscaTabela(TH);
                 printf("Até mais!");
             }
