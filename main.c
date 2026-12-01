@@ -1,18 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <locale.h>
-#include <string.h>
 #include <ctype.h>
 
 #include "bib_struc.h"
 #include "bib_hasharvre.h"
 #include "bib_lest.h"
 
-/*
-  TODO: Excluir equipamento
-  TODO: Exibir árvore
-  TODO: Esvaziar tudo
-*/
 int main()
 {
   setlocale(LC_ALL,"");
@@ -38,11 +32,10 @@ int main()
     limpalimpa();
     while (res != 1)
     {
-      printf("Entrada inválida. Tente novamente!");
+      printf("\nEntrada inválida. Tente novamente!");
       limpalimpa();
       res = VerificaTipo(scanf("%d", &op));
     }
-    //TODO: verificar se o tipo do valor digitado está correto
   switch (op)
   {
     case 1:
@@ -60,8 +53,10 @@ int main()
             -> se sim, crie uma lista e insira o novo equipamento na primeira posição
             -> se não, insira na ultima posição
       */
-     int cod;
+     int cod = 0;
      char neq[11];
+     while((cod < 1000) || (cod > 9999))
+     {
      printf("\nDigite o Código Único de Cadastro:");
      res = scanf("%d",&cod); //le codigo
      limpalimpa();
@@ -71,7 +66,11 @@ int main()
       limpalimpa();
       res = VerificaTipo(scanf("%d", &cod));
     }
-     //TODO: verificar se o tipo do valor digitado está correto
+    if((cod <= 1000) || (cod >= 9999))
+    {
+      printf("\nFormato de código incorreto");
+    }
+    }
      if(BuscaEQ(TH, cod)==NULL)
      {
         printf("\nDigite o nome do equipamento:");
@@ -105,16 +104,24 @@ int main()
         4. Cria um novo incidente
         5. Insere o incidente na ABB
       */
-     int nui, cdu, grv;
-     printf("\nDigite o Numero Unico de Identificação:");
-     res = scanf("%d",&nui);
-     limpalimpa();
-     while (res != 1)
-    {
-      printf("Entrada inválida. Tente novamente!");
+     int nui = 100, cdu, grv;
+     while(nui >99)
+     {
+      printf("\nDigite o Numero Unico de Identificação:");
+      res = scanf("%d",&nui);
       limpalimpa();
-      res = VerificaTipo(scanf("%d", &nui));
-    }
+      while (res != 1)
+      {
+        printf("Entrada inválida. Tente novamente!");
+        limpalimpa();
+        res = VerificaTipo(scanf("%d", &nui));
+      }
+      if(cod>99)
+      {
+        printf("\nFormato de número de identificação incorreto.");
+      }
+     }
+     
      if(BuscaNo(R->raiz, nui) == NULL)
      {
         printf("\nDigite o Código do Equipamento:");
@@ -340,5 +347,6 @@ int main()
       printf("Opção inválida. Tente novamente!");
     break;
   }
-  }while(op!=7);
+  }
+  while(op!=7);
 }
