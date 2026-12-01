@@ -55,7 +55,7 @@ int main()
       */
      int cod = 0;
      char neq[11];
-     while((cod <= 1000) || (cod >= 9999))
+     while((cod < 1000) || (cod > 9999))
      {
      printf("\nDigite o Código Único de Cadastro:");
      res = scanf("%d",&cod); //le codigo
@@ -66,7 +66,7 @@ int main()
       limpalimpa();
       res = VerificaTipo(scanf("%d", &cod));
     }
-    if((cod <= 1000) || (cod >= 9999))
+    if((cod < 1000) || (cod > 9999))
     {
       printf("\nFormato de código incorreto");
     }
@@ -116,7 +116,7 @@ int main()
         limpalimpa();
         res = VerificaTipo(scanf("%d", &nui));
       }
-      if(cod>99)
+      if(nui > 99)
       {
         printf("\nFormato de número de identificação incorreto.");
       }
@@ -296,7 +296,7 @@ int main()
     {
       printf("Entrada inválida. Tente novamente!");
       limpalimpa();
-      res = VerificaTipo(scanf("%d", &conf));
+      res = VerificaTipo(scanf(" %c", &conf));
     }
       if(tolower(conf) == 's')
       {
@@ -331,7 +331,7 @@ int main()
             {
               printf("Entrada inválida. Tente novamente!");
               limpalimpa();
-              res = VerificaTipo(scanf("%d", &conf));
+              res = VerificaTipo(scanf(" %c", &conf));
             }
             if (tolower(conf) == 's')
             {
