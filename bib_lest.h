@@ -185,7 +185,7 @@ void pausar()
 {
     printf("\nPressione Enter para continuar...");
     fflush(stdout);   /* garante que a mensagem apareça antes da leitura */
-    limpar_buffer();  /* espera o Enter */
+    limpalimpa();  /* espera o Enter */
 }
 
 void limpalimpa(){
