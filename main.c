@@ -115,7 +115,7 @@ int main()
       getchar();
       if(BuscaEQ(TH,ceq)!=NULL)
       {
-        ConsultaEQ(TH,ceq);
+        ConsultaEQ(TH,ceq,R);
       }
       else
       {

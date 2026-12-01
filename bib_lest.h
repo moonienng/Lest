@@ -41,7 +41,7 @@ void CadastroIC(int nud, int cud, int gra, ABB *R, EQ *TH[])
     aux->INC = aux2;
 }
 
-void ConsultaEQ(EQ *TH[], int cod)
+void ConsultaEQ(EQ *TH[], int cod, ABB *R)
 {
     EQ *aux = BuscaEQ(TH, cod);
     if (aux != NULL) 
@@ -55,7 +55,20 @@ void ConsultaEQ(EQ *TH[], int cod)
             aux2 = aux2->prox;
             q++;
         }
-        printf("\nForam encontrados %d incidentes relacionados.", q);
+        printf("\nIncidentes relacionados:%d", q);
+        if (aux->INC != NULL) 
+        { 
+            ICEQ *aux_inc = aux->INC; // 2\. Percorre a lista encadeada de IDs do equipamento 
+            while (aux_inc != NULL) 
+            {   // 3\. Busca o nó completo do incidente na Árvore Binária (ABB) 
+                IC *incidente = BuscaNo(R->raiz, aux_inc->ni); // (ou aux\_inc->nui) 
+                if (incidente != NULL) 
+                { 
+                    printf("\\n NUI: %02d | Gravidade: %d", incidente->nui, incidente->grv); 
+                } 
+                aux_inc = aux_inc->prox; // (ou aux\_inc->prx) 
+                } 
+        }
     }
     else
     {
@@ -112,7 +125,7 @@ void ApagaEQ(ABB *R, EQ *TH[], int cod)
     int pos = MetodoDivisao(cod);
     EQ *apagar = TH[pos]; //primeiro equipamento
     EQ *ant = NULL;
-    
+
     //se livra dos incidentes
 
     EQ *eq = BuscaEQ(TH,cod);
