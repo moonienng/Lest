@@ -20,10 +20,28 @@ int main()
   IniciaTH(TH);
   ABB *R = IniciaArvore();
   int op;
+  int res;
   do
   {
+    printf("\n--------------------- MENU PRINCIPAL ---------------------\n");
+    printf("1 - Cadastrar Equipamento\n");
+    printf("2 - Registrar Incidente\n");
+    printf("3 - Consultar Equipamento e Incidente\n");
+    printf("4 - Listar todos os Incidentes\n");
+    printf("5 - Excluir um Incidente\n");
+    printf("6 - Excluir um Equipamento\n");
+    printf("7 - Encerrar Programa\n");
+    printf("----------------------------------------------------------\n");
     printf("\nDigite a opção desejada:");
-    scanf("%d",&op);
+
+    res = scanf("%d",&op);
+    limpalimpa();
+    while (res != 0)
+    {
+      printf("Entrada inválida. Tente novamente!");
+      limpalimpa();
+      res = VerificaTipo(scanf("%d", &op));
+    }
     //TODO: verificar se o tipo do valor digitado está correto
   switch (op)
   {
@@ -45,7 +63,14 @@ int main()
      int cod;
      char neq[11];
      printf("\nDigite o Código Único de Cadastro:");
-     scanf("%d",&cod); //le codigo
+     res = scanf("%d",&cod); //le codigo
+     limpalimpa();
+     while (res != 0)
+    {
+      printf("Entrada inválida. Tente novamente!");
+      limpalimpa();
+      res = VerificaTipo(scanf("%d", &cod));
+    }
      //TODO: verificar se o tipo do valor digitado está correto
      if(BuscaEQ(TH, cod)==NULL)
      {
@@ -60,6 +85,7 @@ int main()
      {
       printf("Esse código já existe. Tente um código diferente!");
      }
+     pausar();
     break;
     case 2:
       printf("----------------------------- Registrar Incidente -----------------------------");
@@ -82,17 +108,37 @@ int main()
       */
      int nui, cdu, grv;
      printf("\nDigite o Numero Unico de Identificação:");
-     scanf("%d",&nui);
+     res = scanf("%d",&nui);
+     limpalimpa();
+     while (res != 0)
+    {
+      printf("Entrada inválida. Tente novamente!");
+      limpalimpa();
+      res = VerificaTipo(scanf("%d", &nui));
+    }
      if(BuscaNo(R->raiz, nui) == NULL)
      {
         printf("\nDigite o Código do Equipamento:");
-        scanf("%d",&cdu);
+        res = scanf("%d",&cdu);
+        limpalimpa();
+        while (res != 0)
+        {
+          printf("Entrada inválida. Tente novamente!");
+          limpalimpa();
+          res = VerificaTipo(scanf("%d", &cdu));
+        }
         if(BuscaEQ(TH,cdu)!=NULL)
         {
           printf("\nDigite a gravidade do incidente:");
-          scanf("%d",&grv);
-
-          CadastroIC(nui,cdu,grv,R,TH);
+          res = scanf("%d",&grv);
+          limpalimpa();
+          while (res != 0)
+          {
+            printf("Entrada inválida. Tente novamente!");
+            limpalimpa();
+            res = VerificaTipo(scanf("%d", &grv));
+          }
+            CadastroIC(nui,cdu,grv,R,TH);
           printf("\n Cadastro Realizado!");
           getchar();
         }
@@ -105,13 +151,20 @@ int main()
      {
         printf("O número informado já existe. Tente novamente");
      }
-     
+     pausar();
     break;
     case 3:
       printf("----------------------------- Consultar Equipamento e Incidente -----------------------------");
       int ceq;
       printf("\nInsira o Código do equipamento a ser consultado:");
-      scanf("%d", &ceq);
+      res = scanf("%d", &ceq);
+      limpalimpa();
+      while (res != 0)
+      {
+        printf("Entrada inválida. Tente novamente!");
+        limpalimpa();
+        res = VerificaTipo(scanf("%d", &ceq));
+      }
       getchar();
       if(BuscaEQ(TH,ceq)!=NULL)
       {
@@ -121,6 +174,7 @@ int main()
       {
         printf("Não foi possível encontrar o equipamento informado. Tente novamente!");
       }
+      pausar();
     break;
     case 4:
       printf("----------------------------- Listar todos os Incidentes -----------------------------");
@@ -132,7 +186,8 @@ int main()
       {
         printf("Não há incidentes para ser registrados");
       }
-    break;
+      pausar();
+      break;
     case 5:
       printf("----------------------------- Excluir um Incidente -----------------------------");
       /*
@@ -151,8 +206,15 @@ int main()
         IC *aux = R->raiz;
         int codd;
         char conf;
-        peintf("\nDigite o número de identificação do incidente:");
-        scanf("%d",&codd);
+        printf("\nDigite o número de identificação do incidente:");
+        res = scanf("%d",&codd);
+        limpalimpa();
+        while (res != 0)
+        {
+          printf("Entrada inválida. Tente novamente!");
+          limpalimpa();
+          res = VerificaTipo(scanf("%d", &codd));
+        }
         aux = BuscaNo(aux,codd);
         if(aux!=NULL)
         {
@@ -160,7 +222,14 @@ int main()
             printf("\nEquipamento: %d",aux->cui);
             printf("\nGravidade do incidente: %d",aux->grv);
             printf("\nVocê tem certeza de que deseja deletar este item?[s/n]");
-            scanf(" %c",&conf);
+            res = scanf(" %c",&conf);
+            limpalimpa();
+            while (res != 0)
+            {
+              printf("Entrada inválida. Tente novamente!");
+              limpalimpa();
+              res = VerificaTipo(scanf("%d", &conf));
+            }
             if(tolower(conf) == 's')
             {
               R -> raiz = ApagaIC(R,codd,TH); //apaga da árvore
@@ -179,7 +248,7 @@ int main()
       {
         printf("\nNão há incidentes para serem apagados.");
       }
-     
+     pausar();
     break;
     case 6:
       printf("----------------------------- Excluir um Equipamento -----------------------------");
@@ -196,14 +265,28 @@ int main()
      int codx;
      char conf;
      printf("Digite o código do equipamento:");
-     scanf("%d",&codx);
+     res = scanf("%d",&codx);
+     limpalimpa();
+     while (res != 0)
+    {
+      printf("Entrada inválida. Tente novamente!");
+      limpalimpa();
+      res = VerificaTipo(scanf("%d", &codx));
+    }
      EQ *apagado = BuscaEQ(TH,codx);
      if(apagado != NULL)
      {
       printf("\nCódigo do equipamento: %d",apagado->cui);
       puts(apagado->neq);
       printf("Você tem certeza que deseja apagar o equipamento?[s/n]");
-      scanf(" %c",&conf);
+      res = scanf(" %c",&conf);
+      limpalimpa();
+      while (res != 0)
+    {
+      printf("Entrada inválida. Tente novamente!");
+      limpalimpa();
+      res = VerificaTipo(scanf("%d", &conf));
+    }
       if(tolower(conf) == 's')
       {
         ApagaEQ(R,TH,codx);
@@ -218,6 +301,7 @@ int main()
      {
       printf("\nEquipamento não encontrado.");
      }
+     pausar();
     break;
     case 7:
       printf("----------------------------- Encerrar Programa -----------------------------");
@@ -230,7 +314,14 @@ int main()
         4. Libera ABB
       */
      printf("Tem certeza que gostaria de sair?[s/n]:");
-            scanf(" %c", &conf);
+            res = scanf(" %c", &conf);
+            limpalimpa();
+            while (res != 0)
+            {
+              printf("Entrada inválida. Tente novamente!");
+              limpalimpa();
+              res = VerificaTipo(scanf("%d", &conf));
+            }
             if (tolower(conf) == 's')
             {
               if(!ArvoreVazia(R))
@@ -246,7 +337,8 @@ int main()
             {
                 op = 13;
             }
-    break;
+            pausar();
+            break;
     default:
       printf("Opção inválida. Tente novamente!");
     break;

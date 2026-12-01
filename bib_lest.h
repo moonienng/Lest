@@ -76,21 +76,6 @@ void ConsultaEQ(EQ *TH[], int cod, ABB *R)
          return;
     }    
 }
-IC* ApagaIC(ABB *R, int nud, EQ *TH[])
-{
-    if(!ArvoreVazia(R))
-    {
-        //apaga da lista
-        ApagICEQ(TH,nud,R);
-        
-        //Apaga da árvore
-        R->raiz = ApagaNo(R->raiz, nud);
-    }
-    else
-    {
-        return NULL;
-    }
-}
 void ApagICEQ(EQ *TH[], int nui, ABB *R)
 {
     IC *aux1 = BuscaNo(R->raiz,nui); // acha o incidente tratado
@@ -107,10 +92,10 @@ void ApagICEQ(EQ *TH[], int nui, ABB *R)
                 }
                 else
                 {
-                    ant ->  prox = L->prox;
-                    free(L);
-                    L=NULL;
+                    ant ->  prox = L->prox;   
                 }
+                free(L);
+                L=NULL;
             }
             else
             {   
@@ -118,6 +103,23 @@ void ApagICEQ(EQ *TH[], int nui, ABB *R)
                 L = L->prox;
             }
         }
+}
+
+IC* ApagaIC(ABB *R, int nud, EQ *TH[])
+{
+    if(!ArvoreVazia(R))
+    {
+        //apaga da lista
+        ApagICEQ(TH,nud,R);
+        
+        //Apaga da árvore
+        R->raiz = ApagaNo(R->raiz, nud);
+        return R->raiz;
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 void ApagaEQ(ABB *R, EQ *TH[], int cod)
@@ -168,5 +170,26 @@ void ApagaEQ(ABB *R, EQ *TH[], int cod)
         }
     }
 
+}
+
+int VerificaTipo(int tipo)
+{
+    if (tipo > 0)
+    {
+        return 0;
+    }
+    return 1;
+}
+
+void pausar() 
+{
+    printf("\nPressione Enter para continuar...");
+    fflush(stdout);   /* garante que a mensagem apareça antes da leitura */
+    limpar_buffer();  /* espera o Enter */
+}
+
+void limpalimpa(){
+    int c;
+    while( (c = fgetc(stdin)) != EOF && c != '\n' ){}
 }
 #endif
