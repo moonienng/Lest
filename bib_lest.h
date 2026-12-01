@@ -193,16 +193,5 @@ void pausar()
     limpalimpa();  /* espera o Enter */
 }
 
-int codigoValido(int cod)
-{
-    if (cod >= 1000 && cod <= 9999)
-    {
-        return 1;
-    }
-    else
-    {
-        return 0;
-    }
-}
 
 #endif
